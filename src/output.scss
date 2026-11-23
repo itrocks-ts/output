@@ -8,8 +8,11 @@ ul.object.properties > li,
 
 	> label {
 		font-weight: 500;
-		text-align: right;
 		white-space: nowrap;
+
+		@media (min-width: 601px) {
+			text-align: right;
+		}
 	}
 
 	> :empty::before {
@@ -18,26 +21,34 @@ ul.object.properties > li,
 	}
 }
 
-.property > label {
-	padding: 7px;
-}
-
 ul.object.properties {
-	border-spacing: 7px;
 	margin: 0;
-	padding: 0;
+	padding: 3px 0;
 
 	> li {
 		display: table-row;
 
-		> div > table {
-			margin: -2.5px -2px;
+		@media (max-width: 600px) {
+			display: block;
 		}
 
 		> label {
 			display: table-cell;
-			padding: 7px 0;
+			padding: 10px 7px;
 			vertical-align: top;
+
+			@media (max-width: 600px) {
+				display: block;
+				padding: 4px 7px 0;
+			}
+		}
+
+		> :not(label) {
+			margin: 3px;
+
+			@media (max-width: 600px) {
+				margin: 3px 7px;
+			}
 		}
 	}
 }
