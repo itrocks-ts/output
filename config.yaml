@@ -1,2 +1,2 @@
 routes:
-  /output: '@itrocks/output'
+  /output: .
